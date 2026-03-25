@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تراكر 120 يوم</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #111;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin: 20px 0;
+    font-size: 2em;
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: 10px;
+    padding: 15px;
+}
+
+.day {
+    padding: 15px;
+    background: #333;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-size: 0.9em;
+    word-break: break-word;
+}
+
+.day:hover {
+    transform: scale(1.05);
+}
+
+.done {
+    background: #00c853;
+}
+
+.fail {
+    background: #d50000;
+}
+
+/* متجاوب للموبايل */
+@media (max-width: 600px) {
+    .container {
+        grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+        gap: 8px;
+    }
+    .day {
+        padding: 12px;
+        font-size: 0.8em;
+    }
+}
+
+/* متجاوب للتابلت */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+        grid-template-columns: repeat(auto-fit, minmax(55px, 1fr));
+        gap: 9px;
+    }
+    .day {
+        padding: 14px;
+        font-size: 0.85em;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<h1>🔥 تحدي 120 يوم</h1>
+
+<div class="container" id="days"></div>
+
+<script>
+let container = document.getElementById("days");
+
+// تحميل البيانات من التخزين
+let saved = JSON.parse(localStorage.getItem("days")) || [];
+
+// إنشاء الأيام
+for (let i = 0; i < 120; i++) {
+    let div = document.createElement("div");
+    div.classList.add("day");
+    div.innerText = "اليوم " + (i + 1);
+
+    if (saved[i] === "done") div.classList.add("done");
+    if (saved[i] === "fail") div.classList.add("fail");
+
+    div.onclick = function () {
+        if (div.classList.contains("done")) {
+            div.classList.remove("done");
+            div.classList.add("fail");
+            saved[i] = "fail";
+        } else if (div.classList.contains("fail")) {
+            div.classList.remove("fail");
+            saved[i] = "";
+        } else {
+            div.classList.add("done");
+            saved[i] = "done";
+        }
+
+        localStorage.setItem("days", JSON.stringify(saved));
+    };
+
+    container.appendChild(div);
+}
+</script>
+
+</body>
+</html>
